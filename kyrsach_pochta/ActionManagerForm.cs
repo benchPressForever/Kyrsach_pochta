@@ -31,5 +31,19 @@ namespace kyrsach_pochta
         {
 
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form form = new ManageEmployeesForm(this);
+            form.Show();
+            this.Hide();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Form form = new WarehousePackagesForm(this);
+            form.Show();
+            this.Hide();
+        }
     }
 }

@@ -32,15 +32,12 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.dataGridViewAllEditions = new System.Windows.Forms.DataGridView();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.totalPrice = new System.Windows.Forms.TextBox();
             this.numMonths = new System.Windows.Forms.NumericUpDown();
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
-            this.idEdition = new System.Windows.Forms.TextBox();
             this.buttonSub = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.dataGridViewMySubs = new System.Windows.Forms.DataGridView();
             this.label2 = new System.Windows.Forms.Label();
@@ -53,7 +50,7 @@
             this.sqlCommand3 = new System.Data.SqlClient.SqlCommand();
             this.sqlCommand4 = new System.Data.SqlClient.SqlCommand();
             this.label7 = new System.Windows.Forms.Label();
-            this.buttonCount = new System.Windows.Forms.Button();
+            this.labelTotalPrice = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewAllEditions)).BeginInit();
             this.groupBox2.SuspendLayout();
@@ -89,21 +86,20 @@
             this.dataGridViewAllEditions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridViewAllEditions.Location = new System.Drawing.Point(0, 19);
             this.dataGridViewAllEditions.Name = "dataGridViewAllEditions";
+            this.dataGridViewAllEditions.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridViewAllEditions.Size = new System.Drawing.Size(440, 217);
             this.dataGridViewAllEditions.TabIndex = 0;
+            this.dataGridViewAllEditions.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewAllEditions_CellClick);
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.buttonCount);
-            this.groupBox2.Controls.Add(this.totalPrice);
+            this.groupBox2.Controls.Add(this.labelTotalPrice);
             this.groupBox2.Controls.Add(this.numMonths);
             this.groupBox2.Controls.Add(this.dtpStartDate);
-            this.groupBox2.Controls.Add(this.idEdition);
             this.groupBox2.Controls.Add(this.buttonSub);
             this.groupBox2.Controls.Add(this.label6);
             this.groupBox2.Controls.Add(this.label5);
             this.groupBox2.Controls.Add(this.label4);
-            this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.groupBox2.Location = new System.Drawing.Point(474, 52);
             this.groupBox2.Name = "groupBox2";
@@ -112,17 +108,9 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Оформление подписки";
             // 
-            // totalPrice
-            // 
-            this.totalPrice.Enabled = false;
-            this.totalPrice.Location = new System.Drawing.Point(198, 146);
-            this.totalPrice.Name = "totalPrice";
-            this.totalPrice.Size = new System.Drawing.Size(100, 22);
-            this.totalPrice.TabIndex = 11;
-            // 
             // numMonths
             // 
-            this.numMonths.Location = new System.Drawing.Point(254, 111);
+            this.numMonths.Location = new System.Drawing.Point(254, 81);
             this.numMonths.Maximum = new decimal(new int[] {
             24,
             0,
@@ -141,22 +129,16 @@
             0,
             0,
             0});
+            this.numMonths.ValueChanged += new System.EventHandler(this.numMonths_ValueChanged);
             // 
             // dtpStartDate
             // 
-            this.dtpStartDate.Location = new System.Drawing.Point(139, 74);
+            this.dtpStartDate.Location = new System.Drawing.Point(139, 37);
             this.dtpStartDate.MinDate = new System.DateTime(2026, 11, 24, 0, 0, 0, 0);
             this.dtpStartDate.Name = "dtpStartDate";
             this.dtpStartDate.Size = new System.Drawing.Size(159, 22);
             this.dtpStartDate.TabIndex = 7;
             this.dtpStartDate.Value = new System.DateTime(2026, 11, 24, 0, 0, 0, 0);
-            // 
-            // idEdition
-            // 
-            this.idEdition.Location = new System.Drawing.Point(198, 37);
-            this.idEdition.Name = "idEdition";
-            this.idEdition.Size = new System.Drawing.Size(100, 22);
-            this.idEdition.TabIndex = 6;
             // 
             // buttonSub
             // 
@@ -173,7 +155,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label6.Location = new System.Drawing.Point(6, 146);
+            this.label6.Location = new System.Drawing.Point(6, 128);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(129, 20);
             this.label6.TabIndex = 4;
@@ -183,7 +165,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label5.Location = new System.Drawing.Point(6, 111);
+            this.label5.Location = new System.Drawing.Point(6, 83);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(100, 20);
             this.label5.TabIndex = 3;
@@ -193,21 +175,11 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label4.Location = new System.Drawing.Point(6, 74);
+            this.label4.Location = new System.Drawing.Point(6, 37);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(111, 20);
             this.label4.TabIndex = 2;
             this.label4.Text = "Дата начала:";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label3.Location = new System.Drawing.Point(8, 37);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(111, 20);
-            this.label3.TabIndex = 1;
-            this.label3.Text = "Код издания:";
             // 
             // groupBox3
             // 
@@ -333,16 +305,14 @@
             this.label7.TabIndex = 16;
             this.label7.Text = "Действия:";
             // 
-            // buttonCount
+            // labelTotalPrice
             // 
-            this.buttonCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonCount.Location = new System.Drawing.Point(10, 187);
-            this.buttonCount.Name = "buttonCount";
-            this.buttonCount.Size = new System.Drawing.Size(117, 34);
-            this.buttonCount.TabIndex = 12;
-            this.buttonCount.Text = "Рассчитать";
-            this.buttonCount.UseVisualStyleBackColor = true;
-            this.buttonCount.Click += new System.EventHandler(this.buttonCount_Click);
+            this.labelTotalPrice.AutoSize = true;
+            this.labelTotalPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelTotalPrice.Location = new System.Drawing.Point(141, 128);
+            this.labelTotalPrice.Name = "labelTotalPrice";
+            this.labelTotalPrice.Size = new System.Drawing.Size(0, 20);
+            this.labelTotalPrice.TabIndex = 11;
             // 
             // SubscriptionForm
             // 
@@ -384,24 +354,21 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button buttonSub;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.DataGridView dataGridViewMySubs;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.NumericUpDown numExtendMonths;
         private System.Windows.Forms.Button btnExtend;
-        private System.Windows.Forms.TextBox idEdition;
         private System.Windows.Forms.DateTimePicker dtpStartDate;
         private System.Windows.Forms.NumericUpDown numMonths;
-        private System.Windows.Forms.TextBox totalPrice;
         private System.Data.SqlClient.SqlConnection mySqlConnection;
         private System.Windows.Forms.Button exit;
         private System.Data.SqlClient.SqlCommand sqlCommand1;
         private System.Data.SqlClient.SqlCommand sqlCommand2;
         private System.Data.SqlClient.SqlCommand sqlCommand3;
         private System.Data.SqlClient.SqlCommand sqlCommand4;
-        private System.Windows.Forms.Button buttonCount;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label labelTotalPrice;
     }
 }

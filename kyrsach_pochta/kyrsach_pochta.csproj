@@ -84,6 +84,12 @@
     <Compile Include="CourierDeliveryForm.Designer.cs">
       <DependentUpon>CourierDeliveryForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="CreatePackageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreatePackageForm.Designer.cs">
+      <DependentUpon>CreatePackageForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="CurrentSession.cs" />
     <Compile Include="EditProfileForm.cs">
       <SubType>Form</SubType>
@@ -112,6 +118,18 @@
     </Compile>
     <Compile Include="LoginEmployeeForm.Designer.cs">
       <DependentUpon>LoginEmployeeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ManageEmployeesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ManageEmployeesForm.Designer.cs">
+      <DependentUpon>ManageEmployeesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ManageStatusForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ManageStatusForm.Designer.cs">
+      <DependentUpon>ManageStatusForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Package .cs" />
     <Compile Include="SearchPackageClient.cs">
@@ -151,6 +169,12 @@
     <Compile Include="SubscriptionForm.Designer.cs">
       <DependentUpon>SubscriptionForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="WarehousePackagesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WarehousePackagesForm.Designer.cs">
+      <DependentUpon>WarehousePackagesForm.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="ActionClientForm.resx">
       <DependentUpon>ActionClientForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -159,6 +183,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CourierDeliveryForm.resx">
       <DependentUpon>CourierDeliveryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreatePackageForm.resx">
+      <DependentUpon>CreatePackageForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="EditProfileForm.resx">
       <DependentUpon>EditProfileForm.cs</DependentUpon>
@@ -171,6 +198,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="LoginEmployeeForm.resx">
       <DependentUpon>LoginEmployeeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManageEmployeesForm.resx">
+      <DependentUpon>ManageEmployeesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManageStatusForm.resx">
+      <DependentUpon>ManageStatusForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchPackageClient.resx">
       <DependentUpon>SearchPackageClient.cs</DependentUpon>
@@ -195,6 +228,9 @@
     </Compile>
     <EmbeddedResource Include="SubscriptionForm.resx">
       <DependentUpon>SubscriptionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WarehousePackagesForm.resx">
+      <DependentUpon>WarehousePackagesForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="kyrsachDataSet.xsc">
       <DependentUpon>kyrsachDataSet.xsd</DependentUpon>

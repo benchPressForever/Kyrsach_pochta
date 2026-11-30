@@ -16,6 +16,8 @@ namespace kyrsach_pochta
     {
         ClientInfo clientInfo;
         ActionClientForm startForm;
+        DataGridViewRow selectedRow;
+
         public SubscriptionForm(ActionClientForm form)
         {
             InitializeComponent();
@@ -75,6 +77,7 @@ namespace kyrsach_pochta
                 temp.Load(sqlCommand2.ExecuteReader());
 
                 dataGridViewAllEditions.DataSource = temp;
+                dataGridViewAllEditions.Columns["Код_издания"].Visible = false;
 
                 mySqlConnection.Close();
             }
@@ -94,10 +97,11 @@ namespace kyrsach_pochta
         {
             try
             {
+                int idE = Convert.ToInt32(selectedRow.Cells["Код_издания"].Value);
                 int mounts = Convert.ToInt32(numMonths.Value);
 
                 sqlCommand1.Parameters["@userId"].Value = clientInfo.Id;
-                sqlCommand1.Parameters["@idEdition"].Value = Convert.ToInt32(idEdition.Text);
+                sqlCommand1.Parameters["@idEdition"].Value = idE;
                 sqlCommand1.Parameters["@startDate"].Value = dtpStartDate.Value.Date;
                 sqlCommand1.Parameters["@endDate"].Value = dtpStartDate.Value.Date.AddMonths(mounts);
 
@@ -183,6 +187,39 @@ namespace kyrsach_pochta
         private void buttonCount_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void recalculatePrice()
+        {
+            if (selectedRow == null)
+                selectedRow = dataGridViewAllEditions.CurrentRow;
+
+            if (selectedRow == null || selectedRow.IsNewRow)
+            {
+                labelTotalPrice.Text = "0 руб.";
+                return;
+            }
+
+
+            decimal price = Convert.ToDecimal(selectedRow.Cells["Стоимость_за_месяц"].Value);
+            int mounts = Convert.ToInt32(numMonths.Value);
+
+            labelTotalPrice.Text = Convert.ToString(price * mounts) + " руб.";
+        }
+
+        private void dataGridViewAllEditions_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            selectedRow = dataGridViewAllEditions.Rows[e.RowIndex];
+
+            recalculatePrice();
+        }
+
+        private void numMonths_ValueChanged(object sender, EventArgs e)
+        {
+            recalculatePrice();
         }
     }
 }

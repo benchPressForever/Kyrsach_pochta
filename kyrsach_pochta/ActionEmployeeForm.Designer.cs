@@ -68,6 +68,7 @@
             this.button1.TabIndex = 4;
             this.button1.Text = "Приём почтового отправления";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // button2
             // 
@@ -96,7 +97,7 @@
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(221, 60);
             this.button4.TabIndex = 7;
-            this.button4.Text = "Просмотр информации о текущих посылках";
+            this.button4.Text = "Склад и изменение статусов";
             this.button4.UseVisualStyleBackColor = true;
             // 
             // button6

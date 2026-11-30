@@ -21,20 +21,53 @@ namespace kyrsach_pochta
             startForm = form;
             clientInfo = CurrentSession.Client;
 
+            dateTimePicker1.MinDate = DateTime.Now;
+
             loadAllCourierDelivery();
+            loadPackages();
+        }
+
+        private void loadPackages()
+        {
+            try
+            {
+                sqlCommand2.Parameters["@userId"].Value = clientInfo.Id;
+
+                mySqlConnection.Open();
+
+                var temp = new DataTable();
+                temp.Load(sqlCommand2.ExecuteReader());
+
+                mySqlConnection.Close();
+
+                cmbPackage.DataSource = temp;
+                cmbPackage.DisplayMember = "Трек_номер";
+                cmbPackage.ValueMember = "Код_отправления";
+                cmbPackage.DropDownStyle = ComboBoxStyle.DropDownList;
+                cmbPackage.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при загрузке доставок: {ex.Message}", "Ошибка",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (mySqlConnection.State == ConnectionState.Open)
+                    mySqlConnection.Close();
+            }
         }
 
         private void loadAllCourierDelivery()
         {
             try
             {
+                sqlCommand1.Parameters["@userId"].Value = clientInfo.Id;
+
                 mySqlConnection.Open();
 
                 var temp = new DataTable();
-                temp.Load(new SqlCommand(
-                    $@"select * from Курьерский_заказ
-                    where Код_получателя = {clientInfo.Id}",
-                mySqlConnection).ExecuteReader());
+                temp.Load(sqlCommand1.ExecuteReader());
 
                 dgvCourierOrders.DataSource = temp;
 
@@ -54,7 +87,42 @@ namespace kyrsach_pochta
 
         private void btnCreateOrder_Click(object sender, EventArgs e)
         {
+            if (cmbPackage.SelectedValue == null)
+            {
+                MessageBox.Show("Выберите отправление");
+                return;
+            }
 
+            try
+            {
+                int idPackage = Convert.ToInt32(cmbPackage.SelectedValue);
+                DateTime desiredTime = dateTimePicker1.Value;
+
+                sqlCommand3.Parameters.Clear();
+                sqlCommand3.Parameters.Add("@idPackage", SqlDbType.Int).Value = idPackage;
+                sqlCommand3.Parameters.Add("@dateTime", SqlDbType.DateTime).Value = desiredTime;
+
+                mySqlConnection.Open();
+
+                sqlCommand3.ExecuteNonQuery();
+
+                mySqlConnection.Close();
+
+                loadAllCourierDelivery();
+                loadPackages();
+
+                MessageBox.Show($"Курьерский заказ успешно создан!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (mySqlConnection.State == ConnectionState.Open)
+                    mySqlConnection.Close();
+            }
         }
 
         private void exit_Click(object sender, EventArgs e)

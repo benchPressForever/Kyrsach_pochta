@@ -17,7 +17,6 @@ namespace kyrsach_pochta
         public string Type { get; set; }
         public decimal Weight { get; set; }
         public decimal DeclaredValue { get; set; }
-        public decimal DeliveryCost { get; set; }
         public string TrackNumber { get; set; }
         public string Status { get; set; }
     }

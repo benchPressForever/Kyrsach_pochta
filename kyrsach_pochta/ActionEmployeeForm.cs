@@ -40,5 +40,12 @@ namespace kyrsach_pochta
         {
 
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Form form = new CreatePackageForm(this);
+            form.Show();
+            this.Hide();
+        }
     }
 }

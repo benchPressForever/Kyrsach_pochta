@@ -38,28 +38,30 @@
             // button4
             // 
             this.button4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.button4.Location = new System.Drawing.Point(54, 257);
+            this.button4.Location = new System.Drawing.Point(54, 242);
             this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(221, 60);
+            this.button4.Size = new System.Drawing.Size(221, 74);
             this.button4.TabIndex = 13;
-            this.button4.Text = "Просмотр информации о посылках на складе ";
+            this.button4.Text = "Просмотр отправлений на складе и контроль сроков";
             this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // button2
             // 
             this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.button2.Location = new System.Drawing.Point(54, 176);
+            this.button2.Location = new System.Drawing.Point(54, 165);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(221, 60);
             this.button2.TabIndex = 11;
             this.button2.Text = "Управление сотрудниками";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(50, 66);
+            this.label1.Location = new System.Drawing.Point(58, 57);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(225, 25);
             this.label1.TabIndex = 8;
@@ -69,7 +71,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label2.Location = new System.Drawing.Point(50, 125);
+            this.label2.Location = new System.Drawing.Point(50, 115);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(233, 24);
             this.label2.TabIndex = 14;
@@ -81,7 +83,7 @@
             this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button6.ForeColor = System.Drawing.SystemColors.Control;
-            this.button6.Location = new System.Drawing.Point(54, 345);
+            this.button6.Location = new System.Drawing.Point(54, 335);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(221, 60);
             this.button6.TabIndex = 15;
@@ -93,7 +95,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(328, 428);
+            this.ClientSize = new System.Drawing.Size(332, 421);
             this.Controls.Add(this.button6);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.button4);
