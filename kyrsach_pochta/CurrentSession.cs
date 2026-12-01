@@ -26,15 +26,15 @@ namespace kyrsach_pochta
         }
 
         public static void LoginEmployee(kyrsachDataSet.СотрудникRow row)
-{
-    Employee = new EmployeeInfo
-    {
-        Id = row.Код_сотрудника,
-        Fio = row.ФИО,
-        Role = row.Должность,
-        Login = row.Логин
-    };
-}
+        {
+            Employee = new EmployeeInfo
+            {
+                Id = row.Код_сотрудника,
+                Fio = row.ФИО,
+                Role = row.Должность,
+                Login = row.Логин
+            };
+        }
 
         public static void Logout() {
             Client = null;

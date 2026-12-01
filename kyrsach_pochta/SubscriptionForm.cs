@@ -15,10 +15,10 @@ namespace kyrsach_pochta
     public partial class SubscriptionForm : Form
     {
         ClientInfo clientInfo;
-        ActionClientForm startForm;
+        Form startForm;
         DataGridViewRow selectedRow;
 
-        public SubscriptionForm(ActionClientForm form)
+        public SubscriptionForm(Form form)
         {
             InitializeComponent();
 

@@ -77,6 +77,12 @@
     <Compile Include="ActionManagerForm.Designer.cs">
       <DependentUpon>ActionManagerForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="ClientActionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClientActionsForm.Designer.cs">
+      <DependentUpon>ClientActionsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ClientInfo.cs" />
     <Compile Include="CourierDeliveryForm.cs">
       <SubType>Form</SubType>
@@ -103,6 +109,12 @@
     </Compile>
     <Compile Include="FormPackageDetails.Designer.cs">
       <DependentUpon>FormPackageDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HandoverPackageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HandoverPackageForm.Designer.cs">
+      <DependentUpon>HandoverPackageForm.cs</DependentUpon>
     </Compile>
     <Compile Include="LoginClientForm.cs">
       <SubType>Form</SubType>
@@ -150,6 +162,12 @@
     <Compile Include="RegisterClientForm.Designer.cs">
       <DependentUpon>RegisterClientForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="SelectClientForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SelectClientForm.Designer.cs">
+      <DependentUpon>SelectClientForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="StartForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -181,6 +199,9 @@
     <EmbeddedResource Include="ActionManagerForm.resx">
       <DependentUpon>ActionManagerForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ClientActionsForm.resx">
+      <DependentUpon>ClientActionsForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="CourierDeliveryForm.resx">
       <DependentUpon>CourierDeliveryForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -192,6 +213,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormPackageDetails.resx">
       <DependentUpon>FormPackageDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HandoverPackageForm.resx">
+      <DependentUpon>HandoverPackageForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoginClientForm.resx">
       <DependentUpon>LoginClientForm.cs</DependentUpon>
@@ -213,6 +237,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="RegisterClientForm.resx">
       <DependentUpon>RegisterClientForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SelectClientForm.resx">
+      <DependentUpon>SelectClientForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="StartForm.resx">
       <DependentUpon>StartForm.cs</DependentUpon>

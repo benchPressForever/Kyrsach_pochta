@@ -30,20 +30,20 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.cmbFilterStatus = new System.Windows.Forms.ComboBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnSearch = new System.Windows.Forms.Button();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.cmbFilterStatus = new System.Windows.Forms.ComboBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.dgvPackages = new System.Windows.Forms.DataGridView();
             this.label4 = new System.Windows.Forms.Label();
             this.lblSelectedPkg = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.cmbNewStatus = new System.Windows.Forms.ComboBox();
-            this.label6 = new System.Windows.Forms.Label();
             this.txtLocation = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.cmbNewStatus = new System.Windows.Forms.ComboBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.btnUpdateStatus = new System.Windows.Forms.Button();
             this.btnCheckStorage = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
@@ -78,23 +78,23 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Фильтр и поиск отправлений";
             // 
-            // label2
+            // btnSearch
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(20, 42);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(66, 20);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Статус:";
+            this.btnSearch.Location = new System.Drawing.Point(615, 39);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(92, 28);
+            this.btnSearch.TabIndex = 4;
+            this.btnSearch.Text = "Найти";
+            this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
-            // cmbFilterStatus
+            // txtSearch
             // 
-            this.cmbFilterStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.cmbFilterStatus.FormattingEnabled = true;
-            this.cmbFilterStatus.Location = new System.Drawing.Point(107, 39);
-            this.cmbFilterStatus.Name = "cmbFilterStatus";
-            this.cmbFilterStatus.Size = new System.Drawing.Size(145, 24);
-            this.cmbFilterStatus.TabIndex = 1;
+            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.txtSearch.Location = new System.Drawing.Point(433, 39);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(157, 22);
+            this.txtSearch.TabIndex = 3;
             // 
             // label3
             // 
@@ -105,22 +105,23 @@
             this.label3.TabIndex = 2;
             this.label3.Text = "Поиск (трек / ID):";
             // 
-            // txtSearch
+            // cmbFilterStatus
             // 
-            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.txtSearch.Location = new System.Drawing.Point(433, 39);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(157, 22);
-            this.txtSearch.TabIndex = 3;
+            this.cmbFilterStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.cmbFilterStatus.FormattingEnabled = true;
+            this.cmbFilterStatus.Location = new System.Drawing.Point(107, 39);
+            this.cmbFilterStatus.Name = "cmbFilterStatus";
+            this.cmbFilterStatus.Size = new System.Drawing.Size(145, 24);
+            this.cmbFilterStatus.TabIndex = 1;
             // 
-            // btnSearch
+            // label2
             // 
-            this.btnSearch.Location = new System.Drawing.Point(615, 39);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(92, 28);
-            this.btnSearch.TabIndex = 4;
-            this.btnSearch.Text = "Найти";
-            this.btnSearch.UseVisualStyleBackColor = true;
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(20, 42);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(66, 20);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "Статус:";
             // 
             // groupBox2
             // 
@@ -174,23 +175,12 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Новый статус для выбранного отправления";
             // 
-            // label5
+            // txtLocation
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(24, 84);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(117, 20);
-            this.label5.TabIndex = 2;
-            this.label5.Text = "Новый статус:";
-            // 
-            // cmbNewStatus
-            // 
-            this.cmbNewStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.cmbNewStatus.FormattingEnabled = true;
-            this.cmbNewStatus.Location = new System.Drawing.Point(211, 84);
-            this.cmbNewStatus.Name = "cmbNewStatus";
-            this.cmbNewStatus.Size = new System.Drawing.Size(251, 24);
-            this.cmbNewStatus.TabIndex = 3;
+            this.txtLocation.Location = new System.Drawing.Point(211, 125);
+            this.txtLocation.Name = "txtLocation";
+            this.txtLocation.Size = new System.Drawing.Size(251, 26);
+            this.txtLocation.TabIndex = 5;
             // 
             // label6
             // 
@@ -201,12 +191,23 @@
             this.label6.TabIndex = 4;
             this.label6.Text = "Локация / отделение:";
             // 
-            // txtLocation
+            // cmbNewStatus
             // 
-            this.txtLocation.Location = new System.Drawing.Point(211, 125);
-            this.txtLocation.Name = "txtLocation";
-            this.txtLocation.Size = new System.Drawing.Size(251, 26);
-            this.txtLocation.TabIndex = 5;
+            this.cmbNewStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.cmbNewStatus.FormattingEnabled = true;
+            this.cmbNewStatus.Location = new System.Drawing.Point(211, 84);
+            this.cmbNewStatus.Name = "cmbNewStatus";
+            this.cmbNewStatus.Size = new System.Drawing.Size(251, 24);
+            this.cmbNewStatus.TabIndex = 3;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(24, 84);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(117, 20);
+            this.label5.TabIndex = 2;
+            this.label5.Text = "Новый статус:";
             // 
             // btnUpdateStatus
             // 

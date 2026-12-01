@@ -13,21 +13,18 @@ namespace kyrsach_pochta
     public partial class ActionEmployeeForm : Form
     {
         StartForm startForm;
+        EmployeeInfo info;
         public ActionEmployeeForm(StartForm startForm)
         {
             InitializeComponent();
             this.startForm = startForm;
+
+            info = CurrentSession.Employee;
+
+            txtEmployee.Text = info.Fio + " (" + info.Role + ")";
         }
 
-        private void label2_Click(object sender, EventArgs e)
-        {
 
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void button6_Click(object sender, EventArgs e)
         {
@@ -41,9 +38,16 @@ namespace kyrsach_pochta
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button3_Click(object sender, EventArgs e)
         {
-            Form form = new CreatePackageForm(this);
+            Form form = new ManageStatusForm(this);
+            form.Show();
+            this.Hide();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form form = new SelectClientForm(this);
             form.Show();
             this.Hide();
         }

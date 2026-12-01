@@ -30,16 +30,16 @@ namespace kyrsach_pochta
                 var password = PasswordTextBox2.Text.Trim();
                 var login = EmailTextBox2.Text.Trim();
 
-                var client = kyrsachDataSet.Сотрудник.FirstOrDefault(c => c.Логин == login);
+                var employee = kyrsachDataSet.Сотрудник.FirstOrDefault(c => c.Логин == login);
 
-                if (client == null)
+                if (employee == null)
                 {
                     MessageBox.Show("Сотрудник не найден!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     EmailTextBox2.Focus();
                     return;
                 }
 
-                bool isValid = BCrypt.Net.BCrypt.Verify(password, client.Пароль);
+                bool isValid = BCrypt.Net.BCrypt.Verify(password, employee.Пароль);
 
                 if (!isValid)
                 {
@@ -48,10 +48,10 @@ namespace kyrsach_pochta
                     return;
                 }
 
-                CurrentSession.LoginEmployee(client);
-                MessageBox.Show($"Добро пожаловать, {client.ФИО}!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                CurrentSession.LoginEmployee(employee);
+                MessageBox.Show($"Добро пожаловать, {employee.ФИО}!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                if(client.Должность == "Оператор")
+                if(employee.Должность == "Оператор")
                 {
                     Form mainForm = new ActionEmployeeForm(startForm);
                     mainForm.Show();

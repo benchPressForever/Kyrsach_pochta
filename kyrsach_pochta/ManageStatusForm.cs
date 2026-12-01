@@ -12,12 +12,21 @@ namespace kyrsach_pochta
 {
     public partial class ManageStatusForm : Form
     {
-        public ManageStatusForm()
+        ActionEmployeeForm parentForm;
+        public ManageStatusForm(ActionEmployeeForm form)
         {
             InitializeComponent();
+
+            parentForm = form;
         }
 
         private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close();
+            parentForm.Visible = true;
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
         {
 
         }

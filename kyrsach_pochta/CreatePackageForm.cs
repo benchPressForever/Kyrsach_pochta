@@ -13,18 +13,18 @@ namespace kyrsach_pochta
     public partial class CreatePackageForm : Form
     {
         
-        ActionEmployeeForm startForm;
-        public CreatePackageForm(ActionEmployeeForm form)
+        ClientActionsForm parentForm;
+        public CreatePackageForm(ClientActionsForm form)
         {
             InitializeComponent();
 
-            startForm = form;
+            parentForm = form;
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             this.Close();
-            startForm.Visible = true;
+            parentForm.Visible = true;
         }
 
         private void groupBox3_Enter(object sender, EventArgs e)
