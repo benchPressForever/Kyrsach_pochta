@@ -30,33 +30,33 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.label4 = new System.Windows.Forms.Label();
+            this.txtSenderAddress = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.cmbSender = new System.Windows.Forms.ComboBox();
-            this.txtSenderAddress = new System.Windows.Forms.TextBox();
             this.cmbRecipient = new System.Windows.Forms.ComboBox();
             this.txtRecipientAddress = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
+            this.dtpAcceptDate = new System.Windows.Forms.DateTimePicker();
+            this.numDeclaredValue = new System.Windows.Forms.NumericUpDown();
+            this.numWeight = new System.Windows.Forms.NumericUpDown();
+            this.cmbType = new System.Windows.Forms.ComboBox();
             this.label11 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.txtTrackNumber = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
-            this.cmbType = new System.Windows.Forms.ComboBox();
-            this.numWeight = new System.Windows.Forms.NumericUpDown();
-            this.numDeclaredValue = new System.Windows.Forms.NumericUpDown();
-            this.dtpAcceptDate = new System.Windows.Forms.DateTimePicker();
             this.label13 = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.txtClientOtpr = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numWeight)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numDeclaredValue)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numWeight)).BeginInit();
             this.groupBox3.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -72,8 +72,8 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.txtClientOtpr);
             this.groupBox1.Controls.Add(this.txtSenderAddress);
-            this.groupBox1.Controls.Add(this.cmbSender);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
@@ -84,14 +84,12 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Отправитель:";
             // 
-            // label4
+            // txtSenderAddress
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(20, 46);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(69, 20);
-            this.label4.TabIndex = 2;
-            this.label4.Text = "Клиент:";
+            this.txtSenderAddress.Location = new System.Drawing.Point(154, 90);
+            this.txtSenderAddress.Name = "txtSenderAddress";
+            this.txtSenderAddress.Size = new System.Drawing.Size(466, 26);
+            this.txtSenderAddress.TabIndex = 7;
             // 
             // label5
             // 
@@ -101,6 +99,15 @@
             this.label5.Size = new System.Drawing.Size(61, 20);
             this.label5.TabIndex = 3;
             this.label5.Text = "Адрес:";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(20, 46);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(69, 20);
+            this.label4.TabIndex = 2;
+            this.label4.Text = "Клиент:";
             // 
             // label6
             // 
@@ -119,21 +126,6 @@
             this.label7.Size = new System.Drawing.Size(61, 20);
             this.label7.TabIndex = 5;
             this.label7.Text = "Адрес:";
-            // 
-            // cmbSender
-            // 
-            this.cmbSender.FormattingEnabled = true;
-            this.cmbSender.Location = new System.Drawing.Point(154, 43);
-            this.cmbSender.Name = "cmbSender";
-            this.cmbSender.Size = new System.Drawing.Size(466, 28);
-            this.cmbSender.TabIndex = 6;
-            // 
-            // txtSenderAddress
-            // 
-            this.txtSenderAddress.Location = new System.Drawing.Point(154, 90);
-            this.txtSenderAddress.Name = "txtSenderAddress";
-            this.txtSenderAddress.Size = new System.Drawing.Size(466, 26);
-            this.txtSenderAddress.TabIndex = 7;
             // 
             // cmbRecipient
             // 
@@ -168,23 +160,43 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Параметры отправления";
             // 
-            // label8
+            // dtpAcceptDate
             // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(45, 42);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(44, 20);
-            this.label8.TabIndex = 0;
-            this.label8.Text = "Вид:";
+            this.dtpAcceptDate.Location = new System.Drawing.Point(264, 169);
+            this.dtpAcceptDate.Name = "dtpAcceptDate";
+            this.dtpAcceptDate.Size = new System.Drawing.Size(188, 26);
+            this.dtpAcceptDate.TabIndex = 7;
             // 
-            // label9
+            // numDeclaredValue
             // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(45, 85);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(68, 20);
-            this.label9.TabIndex = 1;
-            this.label9.Text = "Вес, кг: ";
+            this.numDeclaredValue.Location = new System.Drawing.Point(264, 130);
+            this.numDeclaredValue.Name = "numDeclaredValue";
+            this.numDeclaredValue.Size = new System.Drawing.Size(188, 26);
+            this.numDeclaredValue.TabIndex = 6;
+            // 
+            // numWeight
+            // 
+            this.numWeight.Location = new System.Drawing.Point(264, 84);
+            this.numWeight.Name = "numWeight";
+            this.numWeight.Size = new System.Drawing.Size(188, 26);
+            this.numWeight.TabIndex = 5;
+            // 
+            // cmbType
+            // 
+            this.cmbType.FormattingEnabled = true;
+            this.cmbType.Location = new System.Drawing.Point(264, 40);
+            this.cmbType.Name = "cmbType";
+            this.cmbType.Size = new System.Drawing.Size(356, 28);
+            this.cmbType.TabIndex = 4;
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(45, 175);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(112, 20);
+            this.label11.TabIndex = 3;
+            this.label11.Text = "Дата приёма:";
             // 
             // label10
             // 
@@ -195,14 +207,23 @@
             this.label10.TabIndex = 2;
             this.label10.Text = "Объявленная ценность:";
             // 
-            // label11
+            // label9
             // 
-            this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(45, 175);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(112, 20);
-            this.label11.TabIndex = 3;
-            this.label11.Text = "Дата приёма:";
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(45, 85);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(68, 20);
+            this.label9.TabIndex = 1;
+            this.label9.Text = "Вес, кг: ";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(45, 42);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(44, 20);
+            this.label8.TabIndex = 0;
+            this.label8.Text = "Вид:";
             // 
             // label12
             // 
@@ -245,35 +266,6 @@
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
-            // cmbType
-            // 
-            this.cmbType.FormattingEnabled = true;
-            this.cmbType.Location = new System.Drawing.Point(264, 40);
-            this.cmbType.Name = "cmbType";
-            this.cmbType.Size = new System.Drawing.Size(356, 28);
-            this.cmbType.TabIndex = 4;
-            // 
-            // numWeight
-            // 
-            this.numWeight.Location = new System.Drawing.Point(264, 84);
-            this.numWeight.Name = "numWeight";
-            this.numWeight.Size = new System.Drawing.Size(188, 26);
-            this.numWeight.TabIndex = 5;
-            // 
-            // numDeclaredValue
-            // 
-            this.numDeclaredValue.Location = new System.Drawing.Point(264, 130);
-            this.numDeclaredValue.Name = "numDeclaredValue";
-            this.numDeclaredValue.Size = new System.Drawing.Size(188, 26);
-            this.numDeclaredValue.TabIndex = 6;
-            // 
-            // dtpAcceptDate
-            // 
-            this.dtpAcceptDate.Location = new System.Drawing.Point(264, 169);
-            this.dtpAcceptDate.Name = "dtpAcceptDate";
-            this.dtpAcceptDate.Size = new System.Drawing.Size(188, 26);
-            this.dtpAcceptDate.TabIndex = 7;
-            // 
             // label13
             // 
             this.label13.AutoSize = true;
@@ -299,6 +291,14 @@
             this.groupBox3.Text = "Получатель:";
             this.groupBox3.Enter += new System.EventHandler(this.groupBox3_Enter);
             // 
+            // txtClientOtpr
+            // 
+            this.txtClientOtpr.AutoSize = true;
+            this.txtClientOtpr.Location = new System.Drawing.Point(157, 46);
+            this.txtClientOtpr.Name = "txtClientOtpr";
+            this.txtClientOtpr.Size = new System.Drawing.Size(0, 20);
+            this.txtClientOtpr.TabIndex = 8;
+            // 
             // CreatePackageForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -319,8 +319,8 @@
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numWeight)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numDeclaredValue)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numWeight)).EndInit();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
             this.ResumeLayout(false);
@@ -336,7 +336,6 @@
         private System.Windows.Forms.TextBox txtRecipientAddress;
         private System.Windows.Forms.ComboBox cmbRecipient;
         private System.Windows.Forms.TextBox txtSenderAddress;
-        private System.Windows.Forms.ComboBox cmbSender;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
@@ -355,5 +354,6 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.Label txtClientOtpr;
     }
 }

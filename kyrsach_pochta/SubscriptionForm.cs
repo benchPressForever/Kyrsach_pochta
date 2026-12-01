@@ -14,36 +14,51 @@ namespace kyrsach_pochta
 {
     public partial class SubscriptionForm : Form
     {
-        ClientInfo clientInfo;
         Form startForm;
         DataGridViewRow selectedRow;
 
-        public SubscriptionForm(Form form)
+        private bool isEmployeeMode;
+        private int currentClientId;
+
+        public SubscriptionForm(ActionClientForm form)
         {
             InitializeComponent();
 
+            isEmployeeMode = false;
+            startForm = form;
+            currentClientId = CurrentSession.Client.Id;
+
+            InitForm();
+        }
+
+        public SubscriptionForm(Form form, int clientId)
+        {
+            InitializeComponent();
+
+            isEmployeeMode = true;
+            startForm = form;
+            currentClientId = clientId;
+
+            InitForm();
+        }
+
+        private void InitForm()
+        {
             dtpStartDate.Value = DateTime.Today;
             dtpStartDate.MinDate = DateTime.Today;
             dtpStartDate.MaxDate = DateTime.Today.AddYears(2);
 
-            startForm = form;
-            clientInfo = CurrentSession.Client;
-
             loadAllEditions();
-
             loadClientSubs();
-
         }
 
         private void loadClientSubs()
         {
             try
             {
-                sqlCommand3.Parameters["@userId"].Value = clientInfo.Id;
+                sqlCommand3.Parameters["@userId"].Value = currentClientId;
 
                 mySqlConnection.Open();
-
-                var id = clientInfo.Id;
 
                 var temp = new DataTable();
                 temp.Load(sqlCommand3.ExecuteReader());
@@ -100,7 +115,7 @@ namespace kyrsach_pochta
                 int idE = Convert.ToInt32(selectedRow.Cells["Код_издания"].Value);
                 int mounts = Convert.ToInt32(numMonths.Value);
 
-                sqlCommand1.Parameters["@userId"].Value = clientInfo.Id;
+                sqlCommand1.Parameters["@userId"].Value = currentClientId;
                 sqlCommand1.Parameters["@idEdition"].Value = idE;
                 sqlCommand1.Parameters["@startDate"].Value = dtpStartDate.Value.Date;
                 sqlCommand1.Parameters["@endDate"].Value = dtpStartDate.Value.Date.AddMonths(mounts);
@@ -177,16 +192,6 @@ namespace kyrsach_pochta
                 if (mySqlConnection.State == ConnectionState.Open)
                     mySqlConnection.Close();
             }
-        }
-
-        private void btnCloseExpired_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void buttonCount_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void recalculatePrice()

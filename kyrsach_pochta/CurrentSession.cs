@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace kyrsach_pochta
 {
-    internal class CurrentSession
+    public class CurrentSession
     {
         public static ClientInfo Client { get; private set; }
         public static bool IsclientLoggedIn => Client != null;

@@ -14,11 +14,15 @@ namespace kyrsach_pochta
     {
         
         ClientActionsForm parentForm;
-        public CreatePackageForm(ClientActionsForm form)
+        ClientInfo clientInfo;
+        public CreatePackageForm(ClientActionsForm form,ClientInfo info)
         {
             InitializeComponent();
 
             parentForm = form;
+            clientInfo = info;
+
+            txtClientOtpr.Text = clientInfo.Fio;
         }
 
         private void button2_Click(object sender, EventArgs e)

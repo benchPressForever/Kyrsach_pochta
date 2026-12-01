@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace kyrsach_pochta
 {
-    internal class EmployeeInfo
+    public class EmployeeInfo
     {
         public int Id { get; set; }
         public string Fio { get; set; }

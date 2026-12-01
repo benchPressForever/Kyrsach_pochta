@@ -76,10 +76,10 @@
             // txtClient
             // 
             this.txtClient.AutoSize = true;
-            this.txtClient.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.txtClient.Location = new System.Drawing.Point(108, 97);
+            this.txtClient.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.txtClient.Location = new System.Drawing.Point(109, 101);
             this.txtClient.Name = "txtClient";
-            this.txtClient.Size = new System.Drawing.Size(0, 20);
+            this.txtClient.Size = new System.Drawing.Size(0, 16);
             this.txtClient.TabIndex = 3;
             // 
             // button1

@@ -13,22 +13,27 @@ namespace kyrsach_pochta
     public partial class ClientActionsForm : Form
     {
         ActionEmployeeForm parentForm;
-        public ClientActionsForm(ActionEmployeeForm form)
+        ClientInfo clientInfo;
+        public ClientActionsForm(ActionEmployeeForm form,ClientInfo info)
         {
             InitializeComponent();
+
             parentForm = form;
+            clientInfo = info;
+
+            txtClient.Text = clientInfo.Fio;
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            Form form = new CreatePackageForm(this);
+            Form form = new CreatePackageForm(this,clientInfo);
             form.Show();
             this.Hide();
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            Form form = new SubscriptionForm(this);
+            Form form = new SubscriptionForm(this,clientInfo.Id);
             form.Show();
             this.Hide();
         }
@@ -48,7 +53,7 @@ namespace kyrsach_pochta
 
         private void button4_Click(object sender, EventArgs e)
         {
-            Form form = new HandoverPackageForm(parentForm);
+            Form form = new HandoverPackageForm(parentForm, clientInfo);
             form.Show();
             this.Close();
         }

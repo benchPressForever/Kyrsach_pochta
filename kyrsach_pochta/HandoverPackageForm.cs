@@ -13,11 +13,15 @@ namespace kyrsach_pochta
     public partial class HandoverPackageForm : Form
     {
         Form parentForm;
-        public HandoverPackageForm(Form form)
+        ClientInfo clientInfo;
+        public HandoverPackageForm(Form form,ClientInfo info)
         {
             InitializeComponent();
             
             parentForm = form;
+            clientInfo = info;
+
+            txtClient.Text = clientInfo.Fio;
         }
 
         private void HandoverPackageForm_Load(object sender, EventArgs e)
