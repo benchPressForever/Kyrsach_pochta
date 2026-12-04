@@ -57,5 +57,12 @@ namespace kyrsach_pochta
             form.Show();
             this.Close();
         }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            Form form = new SearchPackageClient(this, clientInfo);
+            form.Show();
+            this.Hide();
+        }
     }
 }

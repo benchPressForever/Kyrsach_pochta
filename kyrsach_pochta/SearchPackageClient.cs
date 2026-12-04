@@ -16,13 +16,20 @@ namespace kyrsach_pochta
     {
 
         ClientInfo clientInfo;
-        ActionClientForm startForm;
+        Form startForm;
 
         public SearchPackageClient(ActionClientForm form)
         {
             InitializeComponent();
             startForm = form;
             clientInfo = CurrentSession.Client;
+        }
+
+        public SearchPackageClient(Form form,ClientInfo info)
+        {
+            InitializeComponent();
+            startForm = form;
+            clientInfo = info;
         }
 
 
@@ -40,19 +47,10 @@ namespace kyrsach_pochta
 
                 if (rowData == null) return;
 
-                Package package = new Package
-                {
-                    TrackNumber = rowData["Трек номер"].ToString(),
-                    AcceptDate = Convert.ToDateTime(rowData["Дата приёма"]),
-                    SenderAddress = rowData["Адрес отправителя"].ToString(),
-                    RecipientAddress = rowData["Адрес получателя"].ToString(),
-                    Type = rowData["Вид отправления"].ToString(),
-                    Status = rowData["Статус"].ToString(),
-                    Weight = Convert.ToDecimal(rowData["Вес"]),
-                    DeclaredValue = Convert.ToDecimal(rowData["Объявленная ценность"])
-                };
+                string trackNumber = rowData["Трек номер"].ToString();
+                string status = rowData["Статус"].ToString();
 
-                Form form = new FormPackageDetails(package);
+                Form form = new FormPackageDetails(trackNumber,status);
                 form.Show();
             }
         }
@@ -74,6 +72,7 @@ namespace kyrsach_pochta
 
             dataGridViewPackages.Columns["Вес"].Visible = false;
             dataGridViewPackages.Columns["Объявленная ценность"].Visible = false;
+            dataGridViewPackages.Columns["Стоимость доставки"].Visible = false;
 
             mySqlConnection.Close();
         }

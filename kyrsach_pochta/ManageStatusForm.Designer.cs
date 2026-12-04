@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.btnSearch = new System.Windows.Forms.Button();
@@ -45,8 +46,12 @@
             this.cmbNewStatus = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
             this.btnUpdateStatus = new System.Windows.Forms.Button();
-            this.btnCheckStorage = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
+            this.mySqlConnection = new System.Data.SqlClient.SqlConnection();
+            this.sqlCommand1 = new System.Data.SqlClient.SqlCommand();
+            this.sqlCommand2 = new System.Data.SqlClient.SqlCommand();
+            this.sqlCommand3 = new System.Data.SqlClient.SqlCommand();
+            this.buttonStatusHistory = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPackages)).BeginInit();
@@ -99,20 +104,29 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(274, 42);
+            this.label3.Location = new System.Drawing.Point(310, 42);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(137, 20);
+            this.label3.Size = new System.Drawing.Size(90, 20);
             this.label3.TabIndex = 2;
-            this.label3.Text = "Поиск (трек / ID):";
+            this.label3.Text = "Поиск (ID):";
             // 
             // cmbFilterStatus
             // 
             this.cmbFilterStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.cmbFilterStatus.FormattingEnabled = true;
+            this.cmbFilterStatus.Items.AddRange(new object[] {
+            "все",
+            "зарегистрировано",
+            "транспортируется",
+            "готово_к_выдаче",
+            "выдано",
+            "возвращено_отправителю",
+            "утилизировано"});
             this.cmbFilterStatus.Location = new System.Drawing.Point(107, 39);
             this.cmbFilterStatus.Name = "cmbFilterStatus";
             this.cmbFilterStatus.Size = new System.Drawing.Size(145, 24);
             this.cmbFilterStatus.TabIndex = 1;
+            this.cmbFilterStatus.SelectedIndexChanged += new System.EventHandler(this.cmbFilterStatus_SelectedIndexChanged);
             // 
             // label2
             // 
@@ -136,11 +150,18 @@
             // 
             // dgvPackages
             // 
+            this.dgvPackages.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvPackages.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvPackages.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvPackages.Location = new System.Drawing.Point(0, 26);
             this.dgvPackages.Name = "dgvPackages";
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvPackages.RowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvPackages.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvPackages.Size = new System.Drawing.Size(723, 285);
             this.dgvPackages.TabIndex = 0;
+            this.dgvPackages.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPackages_CellContentClick);
+            this.dgvPackages.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvPackages_CellFormatting);
             // 
             // label4
             // 
@@ -195,6 +216,13 @@
             // 
             this.cmbNewStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.cmbNewStatus.FormattingEnabled = true;
+            this.cmbNewStatus.Items.AddRange(new object[] {
+            "зарегистрировано",
+            "транспортируется",
+            "готово_к_выдаче",
+            "выдано",
+            "возвращено_отправителю",
+            "утилизировано"});
             this.cmbNewStatus.Location = new System.Drawing.Point(211, 84);
             this.cmbNewStatus.Name = "cmbNewStatus";
             this.cmbNewStatus.Size = new System.Drawing.Size(251, 24);
@@ -212,22 +240,13 @@
             // btnUpdateStatus
             // 
             this.btnUpdateStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.btnUpdateStatus.Location = new System.Drawing.Point(34, 750);
+            this.btnUpdateStatus.Location = new System.Drawing.Point(34, 746);
             this.btnUpdateStatus.Name = "btnUpdateStatus";
             this.btnUpdateStatus.Size = new System.Drawing.Size(166, 34);
             this.btnUpdateStatus.TabIndex = 5;
             this.btnUpdateStatus.Text = "Обновить статус";
             this.btnUpdateStatus.UseVisualStyleBackColor = true;
-            // 
-            // btnCheckStorage
-            // 
-            this.btnCheckStorage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.btnCheckStorage.Location = new System.Drawing.Point(260, 750);
-            this.btnCheckStorage.Name = "btnCheckStorage";
-            this.btnCheckStorage.Size = new System.Drawing.Size(313, 34);
-            this.btnCheckStorage.TabIndex = 6;
-            this.btnCheckStorage.Text = "Проверить сроки хранения (15 дн.)";
-            this.btnCheckStorage.UseVisualStyleBackColor = true;
+            this.btnUpdateStatus.Click += new System.EventHandler(this.btnUpdateStatus_Click);
             // 
             // btnBack
             // 
@@ -240,13 +259,60 @@
             this.btnBack.UseVisualStyleBackColor = true;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
+            // mySqlConnection
+            // 
+            this.mySqlConnection.ConnectionString = "Data Source=localhost\\SQLEXPRESS;Initial Catalog=kyrsach;Integrated Security=True" +
+    ";Encrypt=False";
+            this.mySqlConnection.FireInfoMessageEventOnUserErrors = false;
+            // 
+            // sqlCommand1
+            // 
+            this.sqlCommand1.CommandText = "SELECT        Трек_номер, Код_отправления, Вид_отправления, Статус, Дата_и_время\r" +
+    "\nFROM            dbo.Получение_всех_отправлений_со_статусом(@status) AS Получени" +
+    "е_всех_отправлений_со_статусом_1";
+            this.sqlCommand1.Connection = this.mySqlConnection;
+            this.sqlCommand1.Parameters.AddRange(new System.Data.SqlClient.SqlParameter[] {
+            new System.Data.SqlClient.SqlParameter("@status", System.Data.SqlDbType.VarChar, 30)});
+            // 
+            // sqlCommand2
+            // 
+            this.sqlCommand2.CommandText = "SELECT        Трек_номер, Код_отправления, Дата_и_время, Вид_отправления, Статус\r" +
+    "\nFROM            dbo.Поиск_по_ID_и_фильтрация_по_статусу(@status, @id) AS Поиск_" +
+    "по_ID_и_фильтрация_по_статусу_1";
+            this.sqlCommand2.Connection = this.mySqlConnection;
+            this.sqlCommand2.Parameters.AddRange(new System.Data.SqlClient.SqlParameter[] {
+            new System.Data.SqlClient.SqlParameter("@status", System.Data.SqlDbType.VarChar, 1024),
+            new System.Data.SqlClient.SqlParameter("@id", System.Data.SqlDbType.Int)});
+            // 
+            // sqlCommand3
+            // 
+            this.sqlCommand3.CommandText = "Добавление_статуса_отправления";
+            this.sqlCommand3.CommandType = System.Data.CommandType.StoredProcedure;
+            this.sqlCommand3.Connection = this.mySqlConnection;
+            this.sqlCommand3.Parameters.AddRange(new System.Data.SqlClient.SqlParameter[] {
+            new System.Data.SqlClient.SqlParameter("@idSotr", System.Data.SqlDbType.Int),
+            new System.Data.SqlClient.SqlParameter("@idPackage", System.Data.SqlDbType.Int),
+            new System.Data.SqlClient.SqlParameter("@newStatus", System.Data.SqlDbType.VarChar, 30),
+            new System.Data.SqlClient.SqlParameter("@location", System.Data.SqlDbType.VarChar, 100)});
+            // 
+            // buttonStatusHistory
+            // 
+            this.buttonStatusHistory.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonStatusHistory.Location = new System.Drawing.Point(287, 746);
+            this.buttonStatusHistory.Name = "buttonStatusHistory";
+            this.buttonStatusHistory.Size = new System.Drawing.Size(270, 34);
+            this.buttonStatusHistory.TabIndex = 8;
+            this.buttonStatusHistory.Text = "Посмотреть историю статусов";
+            this.buttonStatusHistory.UseVisualStyleBackColor = true;
+            this.buttonStatusHistory.Click += new System.EventHandler(this.buttonStatusHistory_Click);
+            // 
             // ManageStatusForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(786, 806);
+            this.Controls.Add(this.buttonStatusHistory);
             this.Controls.Add(this.btnBack);
-            this.Controls.Add(this.btnCheckStorage);
             this.Controls.Add(this.btnUpdateStatus);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
@@ -284,7 +350,11 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox txtLocation;
         private System.Windows.Forms.Button btnUpdateStatus;
-        private System.Windows.Forms.Button btnCheckStorage;
         private System.Windows.Forms.Button btnBack;
+        private System.Data.SqlClient.SqlConnection mySqlConnection;
+        private System.Data.SqlClient.SqlCommand sqlCommand1;
+        private System.Data.SqlClient.SqlCommand sqlCommand2;
+        private System.Data.SqlClient.SqlCommand sqlCommand3;
+        private System.Windows.Forms.Button buttonStatusHistory;
     }
 }

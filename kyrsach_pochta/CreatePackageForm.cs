@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,36 @@ namespace kyrsach_pochta
             clientInfo = info;
 
             txtClientOtpr.Text = clientInfo.Fio;
+            cmbType.SelectedIndex = 0;
+
+            loadClients();
+        }
+
+        private void loadClients()
+        {
+            try
+            {
+                mySqlConnection.Open();
+
+                var temp = new DataTable();
+                temp.Load(sqlCommand1.ExecuteReader());
+
+                temp.Columns.Add("DisplayText", typeof(string), "ФИО + ' (' + Телефон + ')'");
+
+                cmbRecipient.DisplayMember = "DisplayText";
+                cmbRecipient.ValueMember = "Код_клиента";
+                cmbRecipient.DataSource = temp;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при загрузке подписок: {ex.Message}", "Ошибка",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (mySqlConnection.State == ConnectionState.Open)
+                    mySqlConnection.Close();
+            }
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -31,14 +62,119 @@ namespace kyrsach_pochta
             parentForm.Visible = true;
         }
 
-        private void groupBox3_Enter(object sender, EventArgs e)
+        private decimal calculateDeliveryCost()
         {
+            string type = cmbType.SelectedItem?.ToString() ?? "";
+            decimal weight = numWeight.Value;
+            decimal declaredValue = numDeclaredValue.Value;
+            decimal baseRate;
 
+            switch (type)
+            {
+                case "письмо":
+                    baseRate = 100;
+                    break;
+                case "бандероль":
+                    baseRate = 180;
+                    break;
+                case "посылка":
+                    baseRate = 250;
+                    break;
+                default:
+                    baseRate = 150;
+                    break;
+            }
+
+            decimal cost = baseRate + (weight * 60.00m) + (declaredValue * 0.02m);
+            return Math.Round(cost, 2);
+        }
+
+        public static string GenerateTrackNumber(string packageType, int senderId, int recipientId, decimal weight, int salt = 0)
+        {
+            Random Rng = new Random();
+
+            string prefix;
+
+            switch (packageType)
+            {
+                case "посылка":
+                    prefix = "CP";
+                    break;
+                case "бандероль":
+                    prefix = "RB";
+                    break;
+                case "письмо":
+                    prefix = "RR";
+                    break;
+                default:
+                    prefix = "CP";
+                    break;
+            }
+
+            int weightNum = (int)Math.Round(weight * 100m); 
+            string datePart = DateTime.Now.ToString("ddHHmmss"); 
+            int rnd = Rng.Next(10, 99);
+
+            string combinedDigits = $"{senderId}{recipientId}{weightNum}{datePart}{rnd}{salt}";
+
+            if (combinedDigits.Length > 9)
+                combinedDigits = combinedDigits.Substring(combinedDigits.Length - 9);
+            else
+                combinedDigits = combinedDigits.PadLeft(9, '0');
+
+            return $"{prefix}{combinedDigits}RU";
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
+            try
+            {
+                decimal deliveryPrice = calculateDeliveryCost();
+                string type = cmbType.Text.Trim();
+                int idOtpr = clientInfo.Id;
+                int idPol = Convert.ToInt32(cmbRecipient.SelectedValue);
+                int idSotr = CurrentSession.Employee.Id;
+                decimal weight = Convert.ToDecimal(numWeight.Value);
 
+                string trackNumber = GenerateTrackNumber(type,idOtpr,idPol,weight);
+                lblTrackNumber.Text = trackNumber;
+
+                lblPrice.Text = deliveryPrice.ToString() + " руб.";
+
+                sqlCommand2.Parameters["@idOtpr"].Value = idOtpr;
+                sqlCommand2.Parameters["@idPol"].Value = idPol;
+                sqlCommand2.Parameters["@adresOtpr"].Value = txtSenderAddress.Text.ToString();
+                sqlCommand2.Parameters["@adresPol"].Value = txtRecipientAddress.Text.ToString();
+                sqlCommand2.Parameters["@type"].Value = type;
+                sqlCommand2.Parameters["@weight"].Value = weight;
+                sqlCommand2.Parameters["@declaredValue"].Value = Convert.ToDecimal(numDeclaredValue.Value);
+                sqlCommand2.Parameters["@trackNumber"].Value = trackNumber;
+                sqlCommand2.Parameters["@deliveryPrice"].Value = deliveryPrice;
+                sqlCommand2.Parameters["@idSotr"].Value = idSotr;
+                sqlCommand2.Parameters["@location"].Value = "Отделение приёма";
+
+                mySqlConnection.Open();
+
+                sqlCommand2.ExecuteNonQuery();
+
+                MessageBox.Show($"Успешно: отправление оформлено успешно!", "успешно",
+                             MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при загрузке подписок: {ex.Message}", "Ошибка",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (mySqlConnection.State == ConnectionState.Open)
+                    mySqlConnection.Close();
+            }
+        }
+
+        private void calculateCost_Click(object sender, EventArgs e)
+        {
+            lblPrice.Text = calculateDeliveryCost().ToString() + " руб.";
         }
     }
 }

@@ -28,8 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPackageDetails));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.lblDeliveryCost = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.labelPrice = new System.Windows.Forms.Label();
+            this.labelWeight = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.currentStatus = new System.Windows.Forms.Label();
             this.Recipient = new System.Windows.Forms.Label();
             this.Sender = new System.Windows.Forms.Label();
@@ -47,9 +53,7 @@
             this.dataGridViewStatus = new System.Windows.Forms.DataGridView();
             this.sqlCommand1 = new System.Data.SqlClient.SqlCommand();
             this.mySqlConnection = new System.Data.SqlClient.SqlConnection();
-            this.label1 = new System.Windows.Forms.Label();
-            this.labelWeight = new System.Windows.Forms.Label();
-            this.labelPrice = new System.Windows.Forms.Label();
+            this.sqlCommand2 = new System.Data.SqlClient.SqlCommand();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewStatus)).BeginInit();
@@ -57,6 +61,8 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.lblDeliveryCost);
+            this.groupBox1.Controls.Add(this.label10);
             this.groupBox1.Controls.Add(this.labelPrice);
             this.groupBox1.Controls.Add(this.labelWeight);
             this.groupBox1.Controls.Add(this.label1);
@@ -76,24 +82,72 @@
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(524, 280);
+            this.groupBox1.Size = new System.Drawing.Size(524, 318);
             this.groupBox1.TabIndex = 3;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Информация об отправлении";
             // 
+            // lblDeliveryCost
+            // 
+            this.lblDeliveryCost.AutoSize = true;
+            this.lblDeliveryCost.Location = new System.Drawing.Point(188, 253);
+            this.lblDeliveryCost.Name = "lblDeliveryCost";
+            this.lblDeliveryCost.Size = new System.Drawing.Size(44, 16);
+            this.lblDeliveryCost.TabIndex = 18;
+            this.lblDeliveryCost.Text = "label9";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label10.Location = new System.Drawing.Point(10, 253);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(165, 16);
+            this.label10.TabIndex = 17;
+            this.label10.Text = "Стоимость доставки:";
+            // 
+            // labelPrice
+            // 
+            this.labelPrice.AutoSize = true;
+            this.labelPrice.Location = new System.Drawing.Point(188, 218);
+            this.labelPrice.Name = "labelPrice";
+            this.labelPrice.Size = new System.Drawing.Size(44, 16);
+            this.labelPrice.TabIndex = 16;
+            this.labelPrice.Text = "label9";
+            // 
+            // labelWeight
+            // 
+            this.labelWeight.AutoSize = true;
+            this.labelWeight.Location = new System.Drawing.Point(188, 183);
+            this.labelWeight.Name = "labelWeight";
+            this.labelWeight.Size = new System.Drawing.Size(44, 16);
+            this.labelWeight.TabIndex = 15;
+            this.labelWeight.Text = "label9";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.Location = new System.Drawing.Point(10, 218);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(87, 16);
+            this.label1.TabIndex = 14;
+            this.label1.Text = "Ценность :";
+            // 
             // currentStatus
             // 
             this.currentStatus.AutoSize = true;
-            this.currentStatus.Location = new System.Drawing.Point(156, 249);
+            this.currentStatus.Location = new System.Drawing.Point(188, 289);
             this.currentStatus.Name = "currentStatus";
             this.currentStatus.Size = new System.Drawing.Size(44, 16);
             this.currentStatus.TabIndex = 13;
             this.currentStatus.Text = "label9";
+            this.currentStatus.Click += new System.EventHandler(this.currentStatus_Click);
             // 
             // Recipient
             // 
             this.Recipient.AutoSize = true;
-            this.Recipient.Location = new System.Drawing.Point(156, 151);
+            this.Recipient.Location = new System.Drawing.Point(188, 151);
             this.Recipient.Name = "Recipient";
             this.Recipient.Size = new System.Drawing.Size(44, 16);
             this.Recipient.TabIndex = 12;
@@ -102,7 +156,7 @@
             // Sender
             // 
             this.Sender.AutoSize = true;
-            this.Sender.Location = new System.Drawing.Point(156, 120);
+            this.Sender.Location = new System.Drawing.Point(188, 120);
             this.Sender.Name = "Sender";
             this.Sender.Size = new System.Drawing.Size(44, 16);
             this.Sender.TabIndex = 11;
@@ -111,7 +165,7 @@
             // Date
             // 
             this.Date.AutoSize = true;
-            this.Date.Location = new System.Drawing.Point(156, 82);
+            this.Date.Location = new System.Drawing.Point(188, 82);
             this.Date.Name = "Date";
             this.Date.Size = new System.Drawing.Size(44, 16);
             this.Date.TabIndex = 10;
@@ -120,7 +174,7 @@
             // Type
             // 
             this.Type.AutoSize = true;
-            this.Type.Location = new System.Drawing.Point(156, 54);
+            this.Type.Location = new System.Drawing.Point(188, 54);
             this.Type.Name = "Type";
             this.Type.Size = new System.Drawing.Size(44, 16);
             this.Type.TabIndex = 9;
@@ -129,7 +183,7 @@
             // TrackNumber
             // 
             this.TrackNumber.AutoSize = true;
-            this.TrackNumber.Location = new System.Drawing.Point(156, 22);
+            this.TrackNumber.Location = new System.Drawing.Point(188, 22);
             this.TrackNumber.Name = "TrackNumber";
             this.TrackNumber.Size = new System.Drawing.Size(44, 16);
             this.TrackNumber.TabIndex = 8;
@@ -139,9 +193,9 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label8.Location = new System.Drawing.Point(10, 249);
+            this.label8.Location = new System.Drawing.Point(10, 289);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(129, 16);
+            this.label8.Size = new System.Drawing.Size(131, 16);
             this.label8.TabIndex = 7;
             this.label8.Text = "Текущий статус:";
             // 
@@ -151,7 +205,7 @@
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label7.Location = new System.Drawing.Point(10, 183);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(42, 16);
+            this.label7.Size = new System.Drawing.Size(44, 16);
             this.label7.TabIndex = 5;
             this.label7.Text = "Вес :";
             // 
@@ -159,9 +213,9 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label6.Location = new System.Drawing.Point(7, 151);
+            this.label6.Location = new System.Drawing.Point(10, 151);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(101, 16);
+            this.label6.Size = new System.Drawing.Size(102, 16);
             this.label6.TabIndex = 4;
             this.label6.Text = "Получатель:";
             // 
@@ -171,7 +225,7 @@
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label5.Location = new System.Drawing.Point(7, 120);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(109, 16);
+            this.label5.Size = new System.Drawing.Size(110, 16);
             this.label5.TabIndex = 3;
             this.label5.Text = "Отправитель:";
             // 
@@ -181,7 +235,7 @@
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label4.Location = new System.Drawing.Point(7, 82);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(106, 16);
+            this.label4.Size = new System.Drawing.Size(108, 16);
             this.label4.TabIndex = 2;
             this.label4.Text = "Дата приёма:";
             // 
@@ -191,7 +245,7 @@
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label3.Location = new System.Drawing.Point(7, 54);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(39, 16);
+            this.label3.Size = new System.Drawing.Size(40, 16);
             this.label3.TabIndex = 1;
             this.label3.Text = "Вид:";
             // 
@@ -201,7 +255,7 @@
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label2.Location = new System.Drawing.Point(7, 22);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(98, 16);
+            this.label2.Size = new System.Drawing.Size(100, 16);
             this.label2.TabIndex = 0;
             this.label2.Text = "Трек-номер:";
             // 
@@ -209,7 +263,7 @@
             // 
             this.groupBox2.Controls.Add(this.dataGridViewStatus);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox2.Location = new System.Drawing.Point(12, 298);
+            this.groupBox2.Location = new System.Drawing.Point(12, 351);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(524, 268);
             this.groupBox2.TabIndex = 4;
@@ -221,14 +275,14 @@
             this.dataGridViewStatus.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridViewStatus.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dataGridViewStatus.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewStatus.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewStatus.DefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridViewStatus.Location = new System.Drawing.Point(0, 22);
             this.dataGridViewStatus.Name = "dataGridViewStatus";
             this.dataGridViewStatus.Size = new System.Drawing.Size(524, 246);
@@ -249,39 +303,18 @@
     ";Encrypt=False";
             this.mySqlConnection.FireInfoMessageEventOnUserErrors = false;
             // 
-            // label1
+            // sqlCommand2
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(10, 218);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(85, 16);
-            this.label1.TabIndex = 14;
-            this.label1.Text = "Ценность :";
-            // 
-            // labelWeight
-            // 
-            this.labelWeight.AutoSize = true;
-            this.labelWeight.Location = new System.Drawing.Point(159, 183);
-            this.labelWeight.Name = "labelWeight";
-            this.labelWeight.Size = new System.Drawing.Size(44, 16);
-            this.labelWeight.TabIndex = 15;
-            this.labelWeight.Text = "label9";
-            // 
-            // labelPrice
-            // 
-            this.labelPrice.AutoSize = true;
-            this.labelPrice.Location = new System.Drawing.Point(159, 220);
-            this.labelPrice.Name = "labelPrice";
-            this.labelPrice.Size = new System.Drawing.Size(44, 16);
-            this.labelPrice.TabIndex = 16;
-            this.labelPrice.Text = "label9";
+            this.sqlCommand2.CommandText = resources.GetString("sqlCommand2.CommandText");
+            this.sqlCommand2.Connection = this.mySqlConnection;
+            this.sqlCommand2.Parameters.AddRange(new System.Data.SqlClient.SqlParameter[] {
+            new System.Data.SqlClient.SqlParameter("@trackNumber", System.Data.SqlDbType.VarChar, 30, "Трек_номер")});
             // 
             // FormPackageDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(547, 573);
+            this.ClientSize = new System.Drawing.Size(547, 643);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Name = "FormPackageDetails";
@@ -317,5 +350,8 @@
         private System.Windows.Forms.Label labelPrice;
         private System.Windows.Forms.Label labelWeight;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblDeliveryCost;
+        private System.Windows.Forms.Label label10;
+        private System.Data.SqlClient.SqlCommand sqlCommand2;
     }
 }

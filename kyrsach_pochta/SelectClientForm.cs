@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace kyrsach_pochta
 {
@@ -103,6 +104,18 @@ namespace kyrsach_pochta
                 bs.Filter = filter;
             else if (dataGridViewClients.DataSource is DataTable dt)
                 dt.DefaultView.RowFilter = filter;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form form = new CreateClientForm(this);
+            form.Show();
+            this.Hide();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            loadClients();
         }
     }
 }

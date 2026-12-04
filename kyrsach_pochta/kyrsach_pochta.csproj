@@ -90,6 +90,12 @@
     <Compile Include="CourierDeliveryForm.Designer.cs">
       <DependentUpon>CourierDeliveryForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="CreateClientForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateClientForm.Designer.cs">
+      <DependentUpon>CreateClientForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="CreatePackageForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -204,6 +210,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CourierDeliveryForm.resx">
       <DependentUpon>CourierDeliveryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateClientForm.resx">
+      <DependentUpon>CreateClientForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CreatePackageForm.resx">
       <DependentUpon>CreatePackageForm.cs</DependentUpon>

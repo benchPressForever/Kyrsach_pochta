@@ -80,5 +80,15 @@ namespace kyrsach_pochta
                     mySqlConnection.Close();
             }
         }
+
+        private void groupBox2_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

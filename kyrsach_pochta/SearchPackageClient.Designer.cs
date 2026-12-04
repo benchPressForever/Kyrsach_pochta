@@ -121,11 +121,11 @@
             // button2
             // 
             this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.button2.Location = new System.Drawing.Point(538, 736);
+            this.button2.Location = new System.Drawing.Point(563, 736);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(197, 49);
+            this.button2.Size = new System.Drawing.Size(172, 49);
             this.button2.TabIndex = 14;
-            this.button2.Text = "Вернуться к главному меню";
+            this.button2.Text = "Вернуться назад";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 

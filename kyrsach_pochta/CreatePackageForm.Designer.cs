@@ -30,6 +30,7 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtClientOtpr = new System.Windows.Forms.Label();
             this.txtSenderAddress = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -38,6 +39,8 @@
             this.cmbRecipient = new System.Windows.Forms.ComboBox();
             this.txtRecipientAddress = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.lblPrice = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.dtpAcceptDate = new System.Windows.Forms.DateTimePicker();
             this.numDeclaredValue = new System.Windows.Forms.NumericUpDown();
             this.numWeight = new System.Windows.Forms.NumericUpDown();
@@ -47,12 +50,15 @@
             this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
-            this.txtTrackNumber = new System.Windows.Forms.Label();
+            this.lblTrackNumber = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.label13 = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.txtClientOtpr = new System.Windows.Forms.Label();
+            this.mySqlConnection = new System.Data.SqlClient.SqlConnection();
+            this.sqlCommand1 = new System.Data.SqlClient.SqlCommand();
+            this.sqlCommand2 = new System.Data.SqlClient.SqlCommand();
+            this.calculateCost = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDeclaredValue)).BeginInit();
@@ -83,6 +89,14 @@
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Отправитель:";
+            // 
+            // txtClientOtpr
+            // 
+            this.txtClientOtpr.AutoSize = true;
+            this.txtClientOtpr.Location = new System.Drawing.Point(157, 46);
+            this.txtClientOtpr.Name = "txtClientOtpr";
+            this.txtClientOtpr.Size = new System.Drawing.Size(0, 20);
+            this.txtClientOtpr.TabIndex = 8;
             // 
             // txtSenderAddress
             // 
@@ -144,6 +158,8 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.lblPrice);
+            this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.dtpAcceptDate);
             this.groupBox2.Controls.Add(this.numDeclaredValue);
             this.groupBox2.Controls.Add(this.numWeight);
@@ -155,28 +171,46 @@
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.groupBox2.Location = new System.Drawing.Point(25, 394);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(649, 215);
+            this.groupBox2.Size = new System.Drawing.Size(649, 264);
             this.groupBox2.TabIndex = 2;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Параметры отправления";
             // 
+            // lblPrice
+            // 
+            this.lblPrice.AutoSize = true;
+            this.lblPrice.Location = new System.Drawing.Point(325, 218);
+            this.lblPrice.Name = "lblPrice";
+            this.lblPrice.Size = new System.Drawing.Size(0, 20);
+            this.lblPrice.TabIndex = 9;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(49, 218);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(173, 20);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "Стоимость доставки:";
+            // 
             // dtpAcceptDate
             // 
-            this.dtpAcceptDate.Location = new System.Drawing.Point(264, 169);
+            this.dtpAcceptDate.Enabled = false;
+            this.dtpAcceptDate.Location = new System.Drawing.Point(329, 169);
             this.dtpAcceptDate.Name = "dtpAcceptDate";
             this.dtpAcceptDate.Size = new System.Drawing.Size(188, 26);
             this.dtpAcceptDate.TabIndex = 7;
             // 
             // numDeclaredValue
             // 
-            this.numDeclaredValue.Location = new System.Drawing.Point(264, 130);
+            this.numDeclaredValue.Location = new System.Drawing.Point(329, 124);
             this.numDeclaredValue.Name = "numDeclaredValue";
             this.numDeclaredValue.Size = new System.Drawing.Size(188, 26);
             this.numDeclaredValue.TabIndex = 6;
             // 
             // numWeight
             // 
-            this.numWeight.Location = new System.Drawing.Point(264, 84);
+            this.numWeight.Location = new System.Drawing.Point(329, 79);
             this.numWeight.Name = "numWeight";
             this.numWeight.Size = new System.Drawing.Size(188, 26);
             this.numWeight.TabIndex = 5;
@@ -184,9 +218,13 @@
             // cmbType
             // 
             this.cmbType.FormattingEnabled = true;
-            this.cmbType.Location = new System.Drawing.Point(264, 40);
+            this.cmbType.Items.AddRange(new object[] {
+            "письмо",
+            "бандероль",
+            "посылка"});
+            this.cmbType.Location = new System.Drawing.Point(329, 39);
             this.cmbType.Name = "cmbType";
-            this.cmbType.Size = new System.Drawing.Size(356, 28);
+            this.cmbType.Size = new System.Drawing.Size(188, 28);
             this.cmbType.TabIndex = 4;
             // 
             // label11
@@ -203,9 +241,9 @@
             this.label10.AutoSize = true;
             this.label10.Location = new System.Drawing.Point(45, 130);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(193, 20);
+            this.label10.Size = new System.Drawing.Size(232, 20);
             this.label10.TabIndex = 2;
-            this.label10.Text = "Объявленная ценность:";
+            this.label10.Text = "Объявленная ценность (руб):";
             // 
             // label9
             // 
@@ -229,25 +267,25 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label12.Location = new System.Drawing.Point(45, 629);
+            this.label12.Location = new System.Drawing.Point(45, 672);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(100, 20);
             this.label12.TabIndex = 3;
             this.label12.Text = "Трек-номер:";
             // 
-            // txtTrackNumber
+            // lblTrackNumber
             // 
-            this.txtTrackNumber.AutoSize = true;
-            this.txtTrackNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.txtTrackNumber.Location = new System.Drawing.Point(152, 635);
-            this.txtTrackNumber.Name = "txtTrackNumber";
-            this.txtTrackNumber.Size = new System.Drawing.Size(0, 20);
-            this.txtTrackNumber.TabIndex = 4;
+            this.lblTrackNumber.AutoSize = true;
+            this.lblTrackNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblTrackNumber.Location = new System.Drawing.Point(151, 672);
+            this.lblTrackNumber.Name = "lblTrackNumber";
+            this.lblTrackNumber.Size = new System.Drawing.Size(0, 20);
+            this.lblTrackNumber.TabIndex = 4;
             // 
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.button1.Location = new System.Drawing.Point(409, 674);
+            this.button1.Location = new System.Drawing.Point(409, 741);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(133, 40);
             this.button1.TabIndex = 5;
@@ -258,7 +296,7 @@
             // button2
             // 
             this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.button2.Location = new System.Drawing.Point(567, 674);
+            this.button2.Location = new System.Drawing.Point(567, 741);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(107, 40);
             this.button2.TabIndex = 6;
@@ -270,7 +308,7 @@
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label13.Location = new System.Drawing.Point(46, 655);
+            this.label13.Location = new System.Drawing.Point(46, 704);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(218, 16);
             this.label13.TabIndex = 7;
@@ -289,26 +327,59 @@
             this.groupBox3.TabIndex = 8;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Получатель:";
-            this.groupBox3.Enter += new System.EventHandler(this.groupBox3_Enter);
             // 
-            // txtClientOtpr
+            // mySqlConnection
             // 
-            this.txtClientOtpr.AutoSize = true;
-            this.txtClientOtpr.Location = new System.Drawing.Point(157, 46);
-            this.txtClientOtpr.Name = "txtClientOtpr";
-            this.txtClientOtpr.Size = new System.Drawing.Size(0, 20);
-            this.txtClientOtpr.TabIndex = 8;
+            this.mySqlConnection.ConnectionString = "Data Source=localhost\\SQLEXPRESS;Initial Catalog=kyrsach;Integrated Security=True" +
+    ";Encrypt=False";
+            this.mySqlConnection.FireInfoMessageEventOnUserErrors = false;
+            // 
+            // sqlCommand1
+            // 
+            this.sqlCommand1.CommandText = "SELECT        Код_клиента, ФИО, Электронная_почта, Пароль, Телефон\r\nFROM         " +
+    "   Клиент";
+            this.sqlCommand1.Connection = this.mySqlConnection;
+            // 
+            // sqlCommand2
+            // 
+            this.sqlCommand2.CommandText = "Оформление_отправления";
+            this.sqlCommand2.CommandType = System.Data.CommandType.StoredProcedure;
+            this.sqlCommand2.Connection = this.mySqlConnection;
+            this.sqlCommand2.Parameters.AddRange(new System.Data.SqlClient.SqlParameter[] {
+            new System.Data.SqlClient.SqlParameter("@idOtpr", System.Data.SqlDbType.Int),
+            new System.Data.SqlClient.SqlParameter("@idPol", System.Data.SqlDbType.Int),
+            new System.Data.SqlClient.SqlParameter("@adresOtpr", System.Data.SqlDbType.VarChar, 200),
+            new System.Data.SqlClient.SqlParameter("@adresPol", System.Data.SqlDbType.VarChar, 200),
+            new System.Data.SqlClient.SqlParameter("@type", System.Data.SqlDbType.VarChar, 20),
+            new System.Data.SqlClient.SqlParameter("@weight", System.Data.SqlDbType.Decimal),
+            new System.Data.SqlClient.SqlParameter("@declaredValue", System.Data.SqlDbType.Decimal),
+            new System.Data.SqlClient.SqlParameter("@trackNumber", System.Data.SqlDbType.VarChar, 30),
+            new System.Data.SqlClient.SqlParameter("@deliveryPrice", System.Data.SqlDbType.Decimal),
+            new System.Data.SqlClient.SqlParameter("@idSotr", System.Data.SqlDbType.Int),
+            new System.Data.SqlClient.SqlParameter("@location", System.Data.SqlDbType.VarChar, 100)});
+            // 
+            // calculateCost
+            // 
+            this.calculateCost.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.calculateCost.Location = new System.Drawing.Point(47, 741);
+            this.calculateCost.Name = "calculateCost";
+            this.calculateCost.Size = new System.Drawing.Size(263, 40);
+            this.calculateCost.TabIndex = 9;
+            this.calculateCost.Text = "Расчитать стоимость доставки";
+            this.calculateCost.UseVisualStyleBackColor = true;
+            this.calculateCost.Click += new System.EventHandler(this.calculateCost_Click);
             // 
             // CreatePackageForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(694, 726);
+            this.ClientSize = new System.Drawing.Size(694, 793);
+            this.Controls.Add(this.calculateCost);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.label13);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
-            this.Controls.Add(this.txtTrackNumber);
+            this.Controls.Add(this.lblTrackNumber);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
@@ -349,11 +420,17 @@
         private System.Windows.Forms.NumericUpDown numDeclaredValue;
         private System.Windows.Forms.NumericUpDown numWeight;
         private System.Windows.Forms.ComboBox cmbType;
-        private System.Windows.Forms.Label txtTrackNumber;
+        private System.Windows.Forms.Label lblTrackNumber;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label txtClientOtpr;
+        private System.Data.SqlClient.SqlConnection mySqlConnection;
+        private System.Data.SqlClient.SqlCommand sqlCommand1;
+        private System.Data.SqlClient.SqlCommand sqlCommand2;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblPrice;
+        private System.Windows.Forms.Button calculateCost;
     }
 }
