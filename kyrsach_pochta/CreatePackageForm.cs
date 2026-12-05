@@ -16,6 +16,7 @@ namespace kyrsach_pochta
         
         ClientActionsForm parentForm;
         ClientInfo clientInfo;
+        DataTable clientsTable;
         public CreatePackageForm(ClientActionsForm form,ClientInfo info)
         {
             InitializeComponent();
@@ -35,14 +36,14 @@ namespace kyrsach_pochta
             {
                 mySqlConnection.Open();
 
-                var temp = new DataTable();
-                temp.Load(sqlCommand1.ExecuteReader());
+                clientsTable = new DataTable();
+                clientsTable.Load(sqlCommand1.ExecuteReader());
 
-                temp.Columns.Add("DisplayText", typeof(string), "ФИО + ' (' + Телефон + ')'");
+                clientsTable.Columns.Add("DisplayText", typeof(string), "ФИО + ' (' + Телефон + ')'");
 
                 cmbRecipient.DisplayMember = "DisplayText";
                 cmbRecipient.ValueMember = "Код_клиента";
-                cmbRecipient.DataSource = temp;
+                cmbRecipient.DataSource = clientsTable;
             }
             catch (Exception ex)
             {
@@ -175,6 +176,25 @@ namespace kyrsach_pochta
         private void calculateCost_Click(object sender, EventArgs e)
         {
             lblPrice.Text = calculateDeliveryCost().ToString() + " руб.";
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            if (clientsTable == null)
+                return;
+
+            string search = textClient.Text.Trim().Replace("'", "''");
+            var view = new DataView(clientsTable);
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                view.RowFilter = $"DisplayText LIKE '%{search}%'";
+            }
+
+            cmbRecipient.DataSource = view;
+            cmbRecipient.DisplayMember = "DisplayText";
+            cmbRecipient.ValueMember = "Код_клиента";
+            cmbRecipient.SelectedIndex = -1;
         }
     }
 }

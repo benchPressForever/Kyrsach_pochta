@@ -89,7 +89,16 @@ namespace kyrsach_pochta
         {
             if (cmbPackage.SelectedValue == null)
             {
-                MessageBox.Show("Выберите отправление");
+                if (cmbPackage.Items.Count == 0)
+                {
+                    MessageBox.Show("У вас нет отправлений, на которые можно оформить доставку!", "Информация",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Выберите отправление!", "Внимание",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
                 return;
             }
 

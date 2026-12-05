@@ -52,8 +52,29 @@ namespace kyrsach_pochta
             loadClientSubs();
         }
 
+        private void endingSubs()
+        {
+            try
+            {
+                mySqlConnection.Open();
+                sqlCommand5.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при завершении подписок: {ex.Message}", "Ошибка",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (mySqlConnection.State == ConnectionState.Open)
+                    mySqlConnection.Close();
+            }
+        }
+
         private void loadClientSubs()
         {
+            endingSubs();
+
             try
             {
                 sqlCommand3.Parameters["@userId"].Value = currentClientId;

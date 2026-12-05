@@ -51,6 +51,7 @@
             this.sqlCommand3 = new System.Data.SqlClient.SqlCommand();
             this.sqlCommand4 = new System.Data.SqlClient.SqlCommand();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.sqlCommand5 = new System.Data.SqlClient.SqlCommand();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewAllEditions)).BeginInit();
             this.groupBox2.SuspendLayout();
@@ -204,6 +205,9 @@
             // 
             // dataGridViewMySubs
             // 
+            this.dataGridViewMySubs.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridViewMySubs.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.dataGridViewMySubs.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.RaisedVertical;
             this.dataGridViewMySubs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridViewMySubs.Location = new System.Drawing.Point(0, 22);
             this.dataGridViewMySubs.Name = "dataGridViewMySubs";
@@ -289,9 +293,9 @@
             // 
             // sqlCommand3
             // 
-            this.sqlCommand3.CommandText = "SELECT        Код_подписки, Дата_оформления, Дата_окончания, Стоимость, Статус\r\nF" +
-    "ROM            dbo.Поиск_подписок_у_клиента(@userId) AS Поиск_подписок_у_клиента" +
-    "_1";
+            this.sqlCommand3.CommandText = "SELECT        Название, Код_подписки, Дата_оформления, Дата_окончания, Стоимость," +
+    " Статус\r\nFROM            dbo.Поиск_подписок_у_клиента(@userId) AS Поиск_подписок" +
+    "_у_клиента_1";
             this.sqlCommand3.Connection = this.mySqlConnection;
             this.sqlCommand3.Parameters.AddRange(new System.Data.SqlClient.SqlParameter[] {
             new System.Data.SqlClient.SqlParameter("@userId", System.Data.SqlDbType.Int)});
@@ -317,6 +321,12 @@
             this.groupBox4.TabIndex = 17;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "Действия:";
+            // 
+            // sqlCommand5
+            // 
+            this.sqlCommand5.CommandText = "Завершение_подписок";
+            this.sqlCommand5.CommandType = System.Data.CommandType.StoredProcedure;
+            this.sqlCommand5.Connection = this.mySqlConnection;
             // 
             // SubscriptionForm
             // 
@@ -372,5 +382,6 @@
         private System.Data.SqlClient.SqlCommand sqlCommand4;
         private System.Windows.Forms.Label labelTotalPrice;
         private System.Windows.Forms.GroupBox groupBox4;
+        private System.Data.SqlClient.SqlCommand sqlCommand5;
     }
 }

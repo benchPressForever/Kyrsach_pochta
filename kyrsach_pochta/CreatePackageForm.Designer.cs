@@ -59,6 +59,9 @@
             this.sqlCommand1 = new System.Data.SqlClient.SqlCommand();
             this.sqlCommand2 = new System.Data.SqlClient.SqlCommand();
             this.calculateCost = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
+            this.textClient = new System.Windows.Forms.TextBox();
+            this.button3 = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDeclaredValue)).BeginInit();
@@ -70,7 +73,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(205, 34);
+            this.label1.Location = new System.Drawing.Point(208, 9);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(250, 24);
             this.label1.TabIndex = 0;
@@ -83,7 +86,7 @@
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox1.Location = new System.Drawing.Point(25, 72);
+            this.groupBox1.Location = new System.Drawing.Point(25, 36);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(649, 138);
             this.groupBox1.TabIndex = 1;
@@ -126,7 +129,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(18, 50);
+            this.label6.Location = new System.Drawing.Point(19, 80);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(69, 20);
             this.label6.TabIndex = 4;
@@ -135,7 +138,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(18, 98);
+            this.label7.Location = new System.Drawing.Point(19, 128);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(61, 20);
             this.label7.TabIndex = 5;
@@ -144,14 +147,14 @@
             // cmbRecipient
             // 
             this.cmbRecipient.FormattingEnabled = true;
-            this.cmbRecipient.Location = new System.Drawing.Point(160, 42);
+            this.cmbRecipient.Location = new System.Drawing.Point(161, 72);
             this.cmbRecipient.Name = "cmbRecipient";
             this.cmbRecipient.Size = new System.Drawing.Size(466, 28);
             this.cmbRecipient.TabIndex = 8;
             // 
             // txtRecipientAddress
             // 
-            this.txtRecipientAddress.Location = new System.Drawing.Point(160, 89);
+            this.txtRecipientAddress.Location = new System.Drawing.Point(161, 119);
             this.txtRecipientAddress.Name = "txtRecipientAddress";
             this.txtRecipientAddress.Size = new System.Drawing.Size(466, 26);
             this.txtRecipientAddress.TabIndex = 9;
@@ -204,6 +207,11 @@
             // numDeclaredValue
             // 
             this.numDeclaredValue.Location = new System.Drawing.Point(329, 124);
+            this.numDeclaredValue.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
             this.numDeclaredValue.Name = "numDeclaredValue";
             this.numDeclaredValue.Size = new System.Drawing.Size(188, 26);
             this.numDeclaredValue.TabIndex = 6;
@@ -316,14 +324,17 @@
             // 
             // groupBox3
             // 
+            this.groupBox3.Controls.Add(this.button3);
+            this.groupBox3.Controls.Add(this.textClient);
+            this.groupBox3.Controls.Add(this.label3);
             this.groupBox3.Controls.Add(this.txtRecipientAddress);
             this.groupBox3.Controls.Add(this.label6);
             this.groupBox3.Controls.Add(this.cmbRecipient);
             this.groupBox3.Controls.Add(this.label7);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox3.Location = new System.Drawing.Point(25, 234);
+            this.groupBox3.Location = new System.Drawing.Point(25, 195);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(649, 138);
+            this.groupBox3.Size = new System.Drawing.Size(649, 177);
             this.groupBox3.TabIndex = 8;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Получатель:";
@@ -368,6 +379,32 @@
             this.calculateCost.Text = "Расчитать стоимость доставки";
             this.calculateCost.UseVisualStyleBackColor = true;
             this.calculateCost.Click += new System.EventHandler(this.calculateCost_Click);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(18, 38);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(123, 20);
+            this.label3.TabIndex = 10;
+            this.label3.Text = "Поиск по ФИО:";
+            // 
+            // textClient
+            // 
+            this.textClient.Location = new System.Drawing.Point(161, 32);
+            this.textClient.Name = "textClient";
+            this.textClient.Size = new System.Drawing.Size(343, 26);
+            this.textClient.TabIndex = 11;
+            // 
+            // button3
+            // 
+            this.button3.Location = new System.Drawing.Point(539, 30);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(88, 30);
+            this.button3.TabIndex = 12;
+            this.button3.Text = "Найти";
+            this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // CreatePackageForm
             // 
@@ -432,5 +469,8 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblPrice;
         private System.Windows.Forms.Button calculateCost;
+        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.TextBox textClient;
+        private System.Windows.Forms.Label label3;
     }
 }
